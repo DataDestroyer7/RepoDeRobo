@@ -53,21 +53,11 @@ public class teleopBeta extends LinearOpMode {
             frontRightMotor.setPower(frontRightPower);
             backRightMotor.setPower(backRightPower);
 
-            if (gamepad1.crossWasPressed()) {
-                Command toggle = intakeSys.toggle();
-            }
-            if (gamepad1.bWasPressed()) {
-                Command reverse = intakeSys.reverse();
-            }
-            if (gamepad1.bWasReleased()) {
-                Command off = intakeSys.off();
-            }
-            if (gamepad1.rightTriggerWasPressed()) {
-                Command flywheelon = flywheelSys.on();
-            }
-            if (gamepad1.leftTriggerWasPressed()) {
-                Command flywheeloff = flywheelSys.off();
-            }
+            if (gamepad1.a) intakeSys.on();
+            if (gamepad1.y) intakeSys.reverse();
+            if (gamepad1.b) intakeSys.off();
+            if (gamepad1.left_bumper) flywheelSys.on();
+            if (gamepad1.right_bumper) flywheelSys.off();
         }
     }
 }
