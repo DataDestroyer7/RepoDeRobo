@@ -52,10 +52,10 @@ public class teleopDesperate extends LinearOpMode {
             // This ensures all the powers maintain the same ratio,
             // but only if at least one is out of the range [-1, 1]
             double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
-            double frontLeftPower = (y + x + rx) / denominator;
-            double backLeftPower = (y - x + rx) / denominator;
-            double frontRightPower = (y - x - rx) / denominator;
-            double backRightPower = (y + x - rx) / denominator;
+            double frontLeftPower = ((y + x + rx) / denominator) * 0.8;
+            double backLeftPower = ((y - x + rx) / denominator) * 0.8;
+            double frontRightPower = ((y - x - rx) / denominator) * 0.8;
+            double backRightPower = ((y + x - rx) / denominator) * 0.8;
 
             frontLeftMotor.setPower(frontLeftPower);
             backLeftMotor.setPower(backLeftPower);
@@ -75,12 +75,18 @@ public class teleopDesperate extends LinearOpMode {
             }
             if(!gamepad1.dpad_right && previousGamepad.dpad_right){
                 flywheelPower += 0.1;
+                flywheel1.setPower(flywheelPower);
+                flywheel2.setPower(flywheelPower);
             }
             if(!gamepad1.dpad_left && previousGamepad.dpad_left){
                 flywheelPower -= 0.1;
+                flywheel1.setPower(flywheelPower);
+                flywheel2.setPower(flywheelPower);
             }
             if(!gamepad1.dpad_up && previousGamepad.dpad_up){
                 flywheelPower = 0.7;
+                flywheel1.setPower(flywheelPower);
+                flywheel2.setPower(flywheelPower);
             }
             previousGamepad.copy(gamepad1);
         }
