@@ -18,21 +18,22 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "RedShortShooting", group = "Autonomous")
-public class RedShortShooting extends LinearOpMode {
+@Autonomous(name = "Short Auto", group = "Autonomous")
+public class autoShort extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59.5393, 132.8054, 270);
-    private final Pose path1 = poseFactory.of(11.8524, 117.7755, 270);
-    private final Pose path1Control1 = poseFactory.of(31.5937, 126.6202, 0);
+    private final Pose start = poseFactory.of(60.0549, 133.0269, 90);
+    private final Pose path1 = poseFactory.of(10.3821, 131.6287, 270);
+    private final Pose point2 = poseFactory.of(10.3161, 117.7006, 270);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
+                follow(follower, path1()),
+                follow(follower, path2())
         );
     }
 
@@ -64,6 +65,10 @@ public class RedShortShooting extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return Paths.line(start, path1).constant(path1);
+    }
+
+    public Path path2() {
+        return Paths.line(path1, point2).constant(point2);
     }
 }

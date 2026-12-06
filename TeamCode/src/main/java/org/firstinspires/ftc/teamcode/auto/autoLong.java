@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.auto;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -17,22 +18,22 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "RedShooting", group = "Autonomous")
-public class RedShooting extends LinearOpMode {
+@Autonomous(name = "Long Auto", group = "Autonomous")
+public class autoLong extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(12.2549, 92.6, 180);
-    private final Pose path1Control1 = poseFactory.of(61.7518, 56.8144, 0);
-    private final Pose path1Control2 = poseFactory.of(14.5337, 0, 0);
+    private final Pose path1 = poseFactory.of(19.8436, 13.6979, 90);
+    private final Pose point2 = poseFactory.of(10.3161, 94.3848, 90);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
+                follow(follower, path1()),
+                follow(follower, path2())
         );
     }
 
@@ -64,6 +65,10 @@ public class RedShooting extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1Control2, path1).linear(start, path1);
+        return Paths.line(start, path1).constant(path1);
+    }
+
+    public Path path2() {
+        return Paths.line(path1, point2).constant(point2);
     }
 }
