@@ -1,9 +1,13 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+
+import org.firstinspires.ftc.teamcode.subsystem.flywheel;
+import org.firstinspires.ftc.teamcode.subsystem.intake;
 
 @TeleOp(name="Deprecated")
 public class teleopBeta extends LinearOpMode {
@@ -22,6 +26,9 @@ public class teleopBeta extends LinearOpMode {
         // See the note about this earlier on this page.
         frontLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        intake intakeSys = new intake(hardwareMap);
+        flywheel flywheelSys = new flywheel(hardwareMap);
 
         waitForStart();
 
@@ -45,6 +52,22 @@ public class teleopBeta extends LinearOpMode {
             backLeftMotor.setPower(backLeftPower);
             frontRightMotor.setPower(frontRightPower);
             backRightMotor.setPower(backRightPower);
+
+            if (gamepad1.crossWasPressed()) {
+                Command toggle = intakeSys.toggle();
+            }
+            if (gamepad1.bWasPressed()) {
+                Command reverse = intakeSys.reverse();
+            }
+            if (gamepad1.bWasReleased()) {
+                Command off = intakeSys.off();
+            }
+            if (gamepad1.rightTriggerWasPressed()) {
+                Command flywheelon = flywheelSys.on();
+            }
+            if (gamepad1.leftTriggerWasPressed()) {
+                Command flywheeloff = flywheelSys.off();
+            }
         }
     }
 }
