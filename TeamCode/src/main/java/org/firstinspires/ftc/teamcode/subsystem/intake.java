@@ -11,10 +11,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class intake {
     private HardwareMap hardwareMap;
+    private final DcMotor intakeMotor;
 
     private Mode mode = Mode.OFF;
-    public intake(){}
-    private DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
+    public intake(HardwareMap hardwareMap){
+        this.intakeMotor = hardwareMap.get(DcMotor.class, "intake");
+    }
+    //private DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
 
     public Command on() {
         return instant(() -> mode = Mode.ON).requiring(intakeMotor);

@@ -19,8 +19,8 @@ public class teleop2 extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        intakeSys = new intake();
-        flywheelSys = new flywheel();
+        intakeSys = new intake(hardwareMap);
+        flywheelSys = new flywheel(hardwareMap);
     }
 
     @Override

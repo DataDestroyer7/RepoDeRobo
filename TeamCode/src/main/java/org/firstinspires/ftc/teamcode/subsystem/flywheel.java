@@ -11,11 +11,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class flywheel {
     private HardwareMap hardwareMap;
-
+    private final DcMotor flywheelMotor1;
+    private final DcMotor flywheelMotor2;
     private Mode mode = Mode.OFF;
-    public flywheel(){}
-    private DcMotor flywheelMotor1 = hardwareMap.get(DcMotor.class, "flywheelMotor1");
-    private DcMotor flywheelMotor2 = hardwareMap.get(DcMotor.class, "flywheelMotor2");
+    public flywheel(HardwareMap hardwareMap) {
+        this.flywheelMotor1 = hardwareMap.get(DcMotor.class, "flywheelMotor1");
+        this.flywheelMotor2 = hardwareMap.get(DcMotor.class, "flywheelMotor2");
+    }
 
     public Command on() {
         return instant(() -> mode = Mode.ON);
