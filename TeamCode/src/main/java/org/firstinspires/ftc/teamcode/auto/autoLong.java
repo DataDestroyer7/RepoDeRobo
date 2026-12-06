@@ -25,9 +25,9 @@ public class autoLong extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(19.8436, 13.6979, 90);
-    private final Pose point2 = poseFactory.of(10.3161, 94.3848, 90);
+    private final Pose start = poseFactory.of(58.5, 8, 90);
+    private final Pose path1 = poseFactory.of(22.5, 14, 90);
+    private final Pose point2 = poseFactory.of(10, 95, 90);
 
     // Autonomous routine
     public Command autoRoutine() {
