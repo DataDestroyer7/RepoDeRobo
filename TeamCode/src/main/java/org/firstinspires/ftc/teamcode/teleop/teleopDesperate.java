@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import org.firstinspires.ftc.teamcode.subsystem.flywheel;
 import org.firstinspires.ftc.teamcode.subsystem.intake;
 
-@TeleOp(name="Last Chance")
+@TeleOp(name="Backup TeleOp")
 public class teleopDesperate extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
@@ -62,14 +62,15 @@ public class teleopDesperate extends LinearOpMode {
             frontRightMotor.setPower(frontRightPower);
             backRightMotor.setPower(backRightPower);
 
-            if (gamepad1.a) intake.setPower(intakePower);
-            if (gamepad1.y) intake.setPower(-intakePower);
-            if (gamepad1.b) intake.setPower(0);
-            if (gamepad1.right_bumper) {
+            if (gamepad1.right_trigger > 0.5) intake.setPower(-intakePower);
+            if (gamepad1.left_trigger < 0.5) intake.setPower(intakePower);
+            if (gamepad1.right_trigger == 0 && gamepad1.left_trigger == 0) intake.setPower(0);
+
+            if (gamepad1.a) {
                 flywheel1.setPower(flywheelPower);
                 flywheel2.setPower(flywheelPower);
             }
-            if (gamepad1.left_bumper) {
+            if (gamepad1.b) {
                 flywheel1.setPower(0);
                 flywheel2.setPower(0);
             }

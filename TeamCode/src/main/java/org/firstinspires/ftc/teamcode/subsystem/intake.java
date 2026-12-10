@@ -30,9 +30,7 @@ public class intake {
     public Command reverse() {
         return instant(() -> mode = Mode.REVERSE).requiring(intakeMotor);
     }
-    public Command toggle() {
-        return conditional(() -> mode == Mode.OFF, on(), off());
-    }
+
     public Command periodic() {
         return infinite(() -> {
                     switch (mode) {
